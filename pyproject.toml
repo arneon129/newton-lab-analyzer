@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "newton-lab-analyzer"
+version = "0.1.0"
+description = "Analyze an inclined-track Newton's second law experiment: cart mass, incline angle, and friction from a-m data."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Arneon Myles" }]
+keywords = ["physics", "education", "newtons-second-law", "lab"]
+
+[project.scripts]
+newton-lab = "newton_lab.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
